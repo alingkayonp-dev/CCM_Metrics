@@ -1,0 +1,3 @@
+month,patient_id,agent,attempted,reached,care_plan_created,care_plan_sent,care_plan_discussed,followup_scheduled,symptoms_reported,refill_requested,rpm_recommended,hospitalized_recently,escalated_to_provider,verbatim_concern,concern_category,urgency,notes_completed
+2026-03,SAMPLE-001,Alex,yes,yes,yes,yes,yes,yes,yes,no,no,no,no,Reports shortness of breath after walking up stairs.,Respiratory,High,yes
+2026-03,SAMPLE-002,Jamie,yes,no,no,yes,no,no,no,yes,yes,no,yes,Needs insulin refill and wants earlier follow-up.,Medication,Medium,yes

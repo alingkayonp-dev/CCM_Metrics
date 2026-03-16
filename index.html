@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CCM Metrics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <div class="badge">Chronic Care Management</div>
+      <h1>Monthly CCM Metrics</h1>
+      <p>
+        Upload your monthly CSV export and get an instant snapshot of outreach,
+        care plan progress, clinical outcomes, and team performance.
+      </p>
+      <div class="controls">
+        <label class="upload">
+          <input id="fileInput" type="file" accept=".csv" />
+          Upload CSV
+        </label>
+        <button id="loadSample" class="ghost">Load Template Sample</button>
+        <div class="select">
+          <span>Month</span>
+          <select id="monthSelect" disabled></select>
+        </div>
+      </div>
+      <div class="hint">
+        Tip: Use the starter file <code>ccm_template.csv</code> as your monthly export format.
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid kpis" id="kpiGrid"></section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <h2>Care Plan Pipeline</h2>
+        <p>Created → Sent → Discussed → Follow-up needed</p>
+      </div>
+      <div id="pipeline" class="pipeline"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <h2>Engagement Funnel</h2>
+        <p>Attempted → Reached → Discussed</p>
+      </div>
+      <div id="funnel" class="funnel"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <h2>Clinical Outcomes</h2>
+        <p>Symptoms, refills, follow-ups, RPM, and hospitalizations</p>
+      </div>
+      <div id="outcomes" class="outcomes"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <h2>Agent Performance</h2>
+        <p>Calls, reach rate, care plan discussions, bookings, and notes</p>
+      </div>
+      <div class="table" id="agentTable"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <h2>Verbatim Concerns</h2>
+        <p>Filter by category and urgency</p>
+      </div>
+      <div class="filters">
+        <select id="concernCategory"></select>
+        <select id="concernUrgency"></select>
+        <button id="clearConcern" class="ghost">Clear Filters</button>
+      </div>
+      <div class="concerns" id="concernList"></div>
+    </section>
+
+    <section class="panel muted">
+      <div class="panel__header">
+        <h2>CSV Columns</h2>
+        <p>Required headers for the monthly activity file.</p>
+      </div>
+      <div class="csv-cols" id="csvCols"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Built for CCM monthly reporting.</span>
+    <span>Last updated: <span id="lastUpdated">--</span></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
